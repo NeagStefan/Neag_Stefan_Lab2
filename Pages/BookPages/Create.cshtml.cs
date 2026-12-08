@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +11,7 @@ using Neag_Stefan_Lab2.Models;
 
 namespace Neag_Stefan_Lab2.Pages.BookPages
 {
+    [Authorize(Roles = "Admin")]
     public class CreateModel : BookCategoriesPageModel
     {
         private readonly Neag_Stefan_Lab2Context _context;
@@ -37,6 +39,23 @@ namespace Neag_Stefan_Lab2.Pages.BookPages
 
         public async Task<IActionResult> OnPostAsync(string[] selectedCategories)
         {
+            // Lab 6 - daca datele nu respecta regulile de validare, reafisam formularul cu erorile
+            if (!ModelState.IsValid)
+            {
+                ViewData["AuthorID"] = new SelectList(_context.Set<Author>(), "ID", "LastName");
+                ViewData["PublisherID"] = new SelectList(_context.Set<Publisher>(), "ID", "PublisherName");
+                var book = new Book { BookCategories = new List<BookCategory>() };
+                if (selectedCategories != null)
+                {
+                    foreach (var cat in selectedCategories)
+                    {
+                        book.BookCategories.Add(new BookCategory { CategoryID = int.Parse(cat) });
+                    }
+                }
+                PopulateAssignedCategoryData(_context, book);
+                return Page();
+            }
+
             // Creăm o nouă instanță și preluăm direct proprietățile din obiectul legat
             var newBook = new Book
             {
