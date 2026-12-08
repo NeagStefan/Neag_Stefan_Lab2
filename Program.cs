@@ -34,27 +34,6 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 
 var app = builder.Build();
 
-// Lab 6 - ne asiguram ca rolurile Admin si User exista in tabelul AspNetRoles
-// (echivalent cu inserarea manuala din SQL Server Object Explorer, pct. 6)
-using (var scope = app.Services.CreateScope())
-{
-    try
-    {
-        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
-        foreach (var roleName in new[] { "Admin", "User" })
-        {
-            if (!await roleManager.RoleExistsAsync(roleName))
-            {
-                await roleManager.CreateAsync(new IdentityRole(roleName));
-            }
-        }
-    }
-    catch (Exception ex)
-    {
-        app.Logger.LogWarning(ex, "Nu s-au putut crea rolurile Admin/User (baza de date nu este disponibila?).");
-    }
-}
-
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
