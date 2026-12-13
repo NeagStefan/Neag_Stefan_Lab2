@@ -5,6 +5,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Lab 7 (aplicatia .NET MAUI) are proiectul ei separat in folderul NeagStefanLab7 -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);NeagStefanLab7\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
