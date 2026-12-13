@@ -32,9 +32,11 @@ public class ShoppingListDatabase
         if (string.IsNullOrWhiteSpace(text))
             return await GetShopListsAsync();
 
+        // cautare fara sa conteze literele mari/mici
+        var lower = text.ToLower();
         var db = await GetConnectionAsync();
         return await db.Table<ShopList>()
-                       .Where(s => s.Description.Contains(text))
+                       .Where(s => s.Description.ToLower().Contains(lower))
                        .OrderByDescending(s => s.Date)
                        .ToListAsync();
     }
